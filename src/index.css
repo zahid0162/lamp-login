@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #050608;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes lamp-pendulum {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(3.4deg);
+  }
+  32% {
+    transform: rotate(-2.8deg);
+  }
+  50% {
+    transform: rotate(1.9deg);
+  }
+  68% {
+    transform: rotate(-1.1deg);
+  }
+  84% {
+    transform: rotate(0.55deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes lamp-idle-sway {
+  0%, 100% {
+    transform: rotate(-0.45deg);
+  }
+  50% {
+    transform: rotate(0.45deg);
+  }
+}
+
+@keyframes rope-nudge {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+@keyframes handle-glint {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.08), 0 0 14px 2px rgba(226, 232, 240, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.04), 0 0 22px 4px rgba(248, 250, 252, 0.28);
+  }
+}
+
+@keyframes filament-flicker {
+  0% {
+    opacity: 0.15;
+  }
+  25% {
+    opacity: 0.92;
+  }
+  42% {
+    opacity: 0.68;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-lamp-swing {
+  animation: lamp-pendulum 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-lamp-idle {
+  animation: lamp-idle-sway 7s ease-in-out infinite;
+}
+
+.animate-rope-nudge {
+  animation: rope-nudge 2.4s ease-in-out infinite;
+}
+
+.animate-handle-glint {
+  animation: handle-glint 2.8s ease-in-out infinite;
+}
+
+.animate-filament-ignite {
+  animation: filament-flicker 0.48s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lamp-swing,
+  .animate-lamp-idle,
+  .animate-rope-nudge,
+  .animate-handle-glint,
+  .animate-filament-ignite {
+    animation: none !important;
+  }
+}
